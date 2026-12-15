@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14865f"><meta name="description" content="Private Einnahmenverwaltung">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<title>Einnahmen</title>
+</head>
+<body>
+<header class="top"><div class="brand"><img src="./icon.svg" alt=""><div><b>Einnahmen</b><small>Privat · lokal gespeichert</small></div></div><button id="themeBtn" class="iconbtn" aria-label="Darstellung wechseln">◐</button></header>
+<nav class="tabs"><button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="stats">Statistik</button><button class="tab" data-page="templates">Vorlagen</button><button class="tab" data-page="settings">Einstellungen</button></nav>
+<main>
+<section id="overview" class="page active">
+<div class="filters"><label>Jahr<select id="year"></select></label><label>Monat<select id="month"></select></label></div>
+<div class="summary"><div><small>Monatssumme</small><strong id="monthTotal">€ 0,00</strong></div><div><small>Jahressumme</small><strong id="yearTotal">€ 0,00</strong></div></div>
+<div class="panel"><h2 id="entryHeading">Einnahme hinzufügen</h2><form id="entryForm"><input type="hidden" id="editId"><div class="formrow"><label>Betrag (€)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="z. B. 125,50"></label><label>Datum<input id="date" type="date" required></label></div><label>Notiz (optional)<input id="note" maxlength="120" placeholder="z. B. Nebenjob"></label><div class="actions"><button class="primary" type="submit" id="saveBtn">Einnahme speichern</button><button type="button" id="cancelEdit" class="secondary hidden">Abbrechen</button></div></form></div>
+<div class="panel"><div class="panelhead"><h2>Einnahmen</h2><span id="entryCount" class="muted"></span></div><div id="entries"></div></div>
+</section>
+<section id="stats" class="page"><div class="filters"><label>Jahr<select id="statsYear"></select></label></div><div class="summary"><div><small>Jahressumme</small><strong id="statsTotal">€ 0,00</strong></div><div><small>Ø pro Monat</small><strong id="statsAverage">€ 0,00</strong></div></div><div class="panel"><h2>Monatsübersicht</h2><div id="chart" class="chart"></div><div id="monthStats"></div></div><div class="panel"><h2>Jahresvergleich</h2><div id="yearCompare"></div></div></section>
+<section id="templates" class="page"><div class="panel"><h2>Betragsvorlagen</h2><form id="templateForm" class="formrow"><label>Bezeichnung<input id="templateName" required placeholder="z. B. Standardbetrag"></label><label>Betrag (€)<input id="templateAmount" type="number" min="0.01" step="0.01" required></label><button class="primary" type="submit">Vorlage hinzufügen</button></form><div id="templateList"></div></div></section>
+<section id="settings" class="page"><div class="panel"><h2>Darstellung</h2><div class="formrow"><label>Modus<select id="mode"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="auto">Automatisch</option></select></label><label>Akzentfarbe<input id="accent" type="color" value="#20b981"></label><label>Hintergrundfarbe<input id="background" type="color" value="#080d0b"></label></div><button id="applyColors" class="primary">Farben übernehmen</button></div>
+<div class="panel"><h2>Google Drive</h2><p class="muted">Sichert eine JSON-Datei in deinem Google Drive. Es wird nur die Berechtigung drive.file verwendet.</p><label>OAuth-Web-Client-ID<input id="clientId" placeholder="…apps.googleusercontent.com"></label><div class="actions"><button id="googleConnect" class="primary">Mit Google anmelden</button><button id="backup" class="secondary" disabled>Jetzt sichern</button><button id="restoreDrive" class="secondary" disabled>Letzte Sicherung laden</button></div><p id="googleStatus" class="muted">Noch nicht verbunden.</p></div>
+<div class="panel"><h2>Excel & Datensicherung</h2><p class="muted">Import und Export werden lokal im Browser verarbeitet. Die Excel-Datei wird nicht hochgeladen.</p><div class="actions"><label class="filebtn">Excel importieren<input id="excelImport" type="file" accept=".xlsx,.xls,.csv"></label><button id="excelExport" class="secondary">Excel exportieren</button><button id="jsonExport" class="secondary">JSON sichern</button><label class="filebtn">JSON wiederherstellen<input id="jsonImport" type="file" accept=".json"></label></div><p id="importStatus" class="muted"></p></div>
+<div class="panel danger"><h2>Datenverwaltung</h2><p class="muted">Löschen entfernt Einträge aus der lokalen Liste. Gelöschte Einträge werden nicht angezeigt und nicht exportiert.</p><button id="deleteAll" class="dangerbtn">Alle Einnahmen löschen</button></div>
+<div class="panel"><small class="muted">Einnahmen · Version 1.0 · Daten bleiben standardmäßig auf diesem Gerät.</small></div></section>
+</main><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script><script src="./app.js"></script>
+</body></html>
